@@ -5,7 +5,7 @@
 <html>
 <head runat="server">
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale-1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>STOk MART</title>
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet" />
@@ -21,12 +21,12 @@
                 <a href="Dashboard.aspx">Dashboard</a>
                 <a href="StockItems.aspx">Stock Items</a>
                 <a href="StockReceipts.aspx">Stock Receipts</a>
-                <a href="StockIssues.aspx" class="active"> Stock Issues</a>
+                <a runat="server" href="~/IssueModule/StockIssues.aspx" class="active">Stock Issues</a>
                 <a href="PurchaseOrders.aspx">Purchase Orders</a>
                 <a href="LowStockReport.aspx">Low Stock Report</a>
                 <div class="user">
                     <strong><%: Session["Username"] ?? "store.admin" %></strong>
-                    <small class="d-block">Administartor</small>
+                    <small class="d-block">Administrator</small>
                     <asp:LinkButton ID="btnLogout" runat="server" CausesValidation="false" OnClick="btnLogout_Click">Log Out</asp:LinkButton>
                 </div>
             </nav>

@@ -67,17 +67,43 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Content\stockissue.css" />
     <Content Include="Global.asax" />
+    <Content Include="Scripts\stockissue.js" />
+    <Content Include="StockIssueForm.aspx" />
+    <Content Include="StockIssues.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="StockIssue.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="StockIssue.Master.cs">
+      <DependentUpon>StockIssue.Master</DependentUpon>
+    </Compile>
+    <Compile Include="StockIssue.Master.designer.cs">
+      <DependentUpon>StockIssue.Master</DependentUpon>
+    </Compile>
+    <Compile Include="StockIssueForm.aspx.cs">
+      <DependentUpon>StockIssueForm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StockIssueForm.aspx.designer.cs">
+      <DependentUpon>StockIssueForm.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="StockIssues.aspx.cs">
+      <DependentUpon>StockIssues.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="StockIssues.aspx.designer.cs">
+      <DependentUpon>StockIssues.aspx</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
+    <Content Include="StockIssue.Master" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

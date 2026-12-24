@@ -10,7 +10,7 @@ PasswordHash varchar(255) NOT NULL );
 
 CREATE TABLE SUPPLIER (
 SupplierID int IDENTITY PRIMARY KEY,
-SuppilerName varchar(100) NOT NULL,
+SupplierName varchar(100) NOT NULL,
 ContactNumber varchar(30) NOT NULL,
 Email varchar(100) not null );
 
@@ -40,6 +40,18 @@ Status varchar (30) NOT NULL DEFAULT 'Pending',
 CHECK (ExpectedDelivery >= OrderDate) );
 
 CREATE TABLE STOCK_RECEIPT (
+ReceiptID int IDENTITY PRIMARY KEY,
+ReceiptNo varchar(10) NOT NULL UNIQUE,
+OrderID int NOT NULL REFERENCES PURCHASE_ORDER(OrderID),
+AdminID int NOT NULL REFERENCES ADMINISTRATOR(AdminID),
+ReceiptDate date NOT NULL,
+DeliveryNoteNo varchar(50) NOT NULL,
+QuantityReceived int NOT NULL CHECK (QuantityReceived > 0),
+QuantityDamaged int NOT NULL DEFAULT 0 CHECK (QuantityDamaged >= 0),
+Remarks varchar(255),
+CHECK (QuantityDamaged <= QuantityReceived) );
+
+CREATE TABLE STOCK_ISSUE (
 IssueID int IDENTITY PRIMARY KEY,
 IssueNo varchar(10) NOT NULL UNIQUE,
 ItemID int NOT NULL REFERENCES STOCK_ITEM(ItemID),
